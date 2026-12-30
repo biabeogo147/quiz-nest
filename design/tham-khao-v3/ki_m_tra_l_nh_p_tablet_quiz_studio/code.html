@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra lô nhập (Tablet) — Quiz Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0047AF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D5FD6',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4C5D8B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE4FF',
+        'light-on-secondary-container': '#1B1C19',
+        'light-tertiary': '#883400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AF4500',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F3',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE8',
+        'light-surface-container-high': '#EAE8E2',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DFE2F2',
+        'light-on-surface-variant': '#424654',
+        'light-outline': '#1B1C19',
+        'light-outline-variant': '#C3C6D6',
+        'light-inverse-surface': '#30312D',
+        'light-inverse-on-surface': '#F2F1EB',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#002C72',
+        'dark-primary-container': '#1D5FD6',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B4C5FA',
+        'dark-on-secondary': '#1C2F5A',
+        'dark-secondary-container': '#344572',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#AF4500',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#86EFAC',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FCD34D',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-container-lowest': '#0E0F0B',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201C',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343531',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#424654',
+        'dark-on-surface-variant': '#C3C6D6',
+        'dark-outline': '#8D909F',
+        'dark-outline-variant': '#424654',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Baloo 2"', 'sans-serif'],
+        'headline': ['"Baloo 2"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Focus Header -->
+    <header class="px-gutter-xl py-gutter-md border-b-2 border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <button type="button" aria-label="Quay lại Thư viện" class="inline-flex items-center justify-center w-11 h-11 rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container active:translate-y-0.5 shrink-0">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <div class="min-w-0">
+          <h1 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface truncate">Kiểm tra lô nhập</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">5 tệp Markdown · 2 ảnh đính kèm</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button type="button" class="inline-flex items-center gap-1.5 h-11 px-gutter-md rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-secondary-container active:translate-y-0.5">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">upload_file</span>
+          <span>Thêm tệp &amp; ảnh</span>
+        </button>
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Đổi giao diện sáng tối" class="inline-flex items-center justify-center w-11 h-11 rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container active:translate-y-0.5 shrink-0">
+          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-1.5 h-11 px-gutter-xl rounded-full border-2 border-light-outline border-b-4 bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container active:translate-y-0.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">library_add</span>
+          <span>Lưu đề hợp lệ (1)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Pinned Batch Status & Save Error Strip -->
+    <div role="status" class="px-gutter-xl py-gutter-sm border-b-2 border-light-outline dark:border-dark-outline bg-warning-container text-on-warning-container flex flex-wrap items-center justify-between gap-gutter-md sticky top-[76px] z-20">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <button type="button" onclick="filterTabletBatch(&#39;all&#39;, this)" class="t-filter px-gutter-md py-1 rounded-full border-2 border-light-outline bg-light-primary text-light-on-primary font-label text-label-sm">Tất cả (5)</button>
+        <button type="button" onclick="filterTabletBatch(&#39;error&#39;, this)" class="t-filter inline-flex items-center gap-1 px-gutter-md py-1 rounded-full border-2 border-light-outline bg-light-error-container text-light-on-error-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+          <span>2 lỗi / thiếu ảnh</span>
+        </button>
+        <button type="button" onclick="filterTabletBatch(&#39;conflict&#39;, this)" class="t-filter inline-flex items-center gap-1 px-gutter-md py-1 rounded-full border-2 border-light-outline bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px] text-warning" aria-hidden="true">content_copy</span>
+          <span>1 trùng mã</span>
+        </button>
+        <button type="button" onclick="filterTabletBatch(&#39;loading&#39;, this)" class="t-filter inline-flex items-center gap-1 px-gutter-md py-1 rounded-full border-2 border-light-outline bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">hourglass_top</span>
+          <span>1 đang đọc</span>
+        </button>
+        <button type="button" onclick="filterTabletBatch(&#39;valid&#39;, this)" class="t-filter inline-flex items-center gap-1 px-gutter-md py-1 rounded-full border-2 border-light-outline bg-success-container text-on-success-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+          <span>1 hợp lệ</span>
+        </button>
+      </div>
+
+      <div id="t-save-err" class="inline-flex items-center gap-gutter-sm px-gutter-md py-1 rounded-full border-2 border-light-outline bg-light-error-container text-light-on-error-container">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_off</span>
+        <span class="font-label text-label-sm">Lỗi lưu <code class="font-mono">hinh-hoc.md</code>: bộ nhớ tạm đầy</span>
+        <button type="button" onclick="document.getElementById(&#39;t-save-err&#39;).hidden = true" class="underline font-label text-label-sm ml-1">Thử lại</button>
+      </div>
+    </div>
+
+    <!-- Main Portrait Tablet Content (1 column, generous room for long filenames & errors) -->
+    <main class="flex-1 px-gutter-xl py-gutter-xl max-w-[1080px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- Dropzone & Paste Bar -->
+      <div class="rounded-md border-2 border-dashed border-light-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-12 h-12 rounded-full border-2 border-light-outline bg-light-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">upload_file</span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Chọn hoặc thả thêm tệp Markdown &amp; ảnh PNG, JPEG, WebP</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">Hoặc dán trực tiếp nội dung Markdown vào lô kiểm tra</p>
+          </div>
+        </div>
+        <button type="button" class="h-10 px-gutter-lg rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-low font-label text-label-md shrink-0 hover:bg-light-secondary-container">Dán Markdown</button>
+      </div>
+
+      <!-- Card 1: Long Filename & Long Error Message -->
+      <article data-status="error" class="t-card rounded-md border-2 border-light-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1 min-w-0 flex-1">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="px-gutter-sm py-0.5 rounded-full border-2 border-light-outline bg-light-error-container font-label text-label-sm text-light-on-error-container shrink-0">Thiếu ảnh</span>
+              <h2 class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface break-all">thieu-anh-minh-hoa-toan-lop-3-chuong-4.md</h2>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" class="h-10 px-gutter-md rounded-full border-2 border-light-outline bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Chọn ảnh bổ sung</button>
+            <button type="button" class="h-10 px-gutter-md rounded-full border-2 border-light-outline bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-error-container">Bỏ tệp</button>
+          </div>
+        </div>
+        <div class="rounded border-2 border-light-error bg-light-error-container/40 p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">broken_image</span>
+          <p class="font-body text-body-md text-light-on-error-container break-words">
+            <strong>Dòng 11, cột 1 · Q001:</strong> Không tìm thấy tệp ảnh <code class="font-mono bg-light-surface-container-lowest px-1 rounded">./mat-so-dong-ho-kim-ngan.png</code> trong các tệp đã chọn. Các bản xem trước khác vẫn được giữ nguyên.
+          </p>
+        </div>
+      </article>
+
+      <!-- Card 2: Duplicate Deck Code -->
+      <article data-status="conflict" class="t-card rounded-md border-2 border-light-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="px-gutter-sm py-0.5 rounded-full border-2 border-light-outline bg-warning-container font-label text-label-sm text-on-warning-container shrink-0">Trùng mã đề</span>
+            <h2 class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface break-all">de-toan-lop-3.md</h2>
+          </div>
+          <button type="button" class="h-10 px-gutter-md rounded-full border-2 border-light-outline bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-error-container">Bỏ tệp</button>
+        </div>
+        <div class="rounded border-2 border-light-outline bg-warning-container/60 p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-md text-on-warning-container">Trùng mã đề <code class="font-mono">toan-3-gio</code>, nội dung hoặc ảnh đã thay đổi.</p>
+            <p class="font-body text-body-md text-on-warning-container mt-0.5">Cập nhật vẫn giữ lịch sử cũ. Nếu trùng hệt có thể mở đề cũ; nếu đề cũ đã xóa chỉ lưu bản riêng.</p>
+          </div>
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" class="h-10 px-gutter-lg rounded-full border-2 border-light-outline border-b-4 bg-light-primary text-light-on-primary font-label text-label-md">Cập nhật đề</button>
+            <button type="button" class="h-10 px-gutter-lg rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Lưu bản riêng</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Loading / Reading State -->
+      <article data-status="loading" class="t-card rounded-md border-2 border-light-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <span class="material-symbols-outlined text-[24px] text-light-primary animate-spin shrink-0" aria-hidden="true">progress_activity</span>
+          <div class="min-w-0">
+            <h2 class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface truncate">tu-vung-unit-4.md</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Đang đọc Markdown &amp; đối chiếu hình ảnh đính kèm...</p>
+          </div>
+        </div>
+        <button type="button" class="h-10 px-gutter-md rounded-full border-2 border-light-outline bg-light-surface-container-low font-label text-label-md shrink-0">Hủy</button>
+      </article>
+
+      <!-- Card 4: Valid Deck with Question Range Preview -->
+      <article data-status="valid" class="t-card rounded-md border-2 border-light-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="px-gutter-sm py-0.5 rounded-full border-2 border-light-outline bg-success-container font-label text-label-sm text-on-success-container shrink-0">Hợp lệ</span>
+            <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Giờ và Phút (gio-va-phut.md)</h2>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">13 câu</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <label for="range-tablet" class="font-label text-label-md text-light-on-surface-variant">Khoảng câu</label>
+            <select id="range-tablet" class="h-10 pl-3 pr-8 rounded-full border-2 border-light-outline bg-light-surface-container-lowest font-mono text-label-sm text-light-on-surface">
+              <option value="1-12">1 – 12</option>
+              <option value="13-13">13 – 13</option>
+            </select>
+            <button type="button" class="h-10 px-gutter-lg rounded-full border-2 border-light-outline border-b-4 bg-light-primary text-light-on-primary font-label text-label-md">Thêm vào thư viện</button>
+            <button type="button" class="h-10 px-gutter-md rounded-full border-2 border-light-outline bg-light-surface-container-low font-label text-label-md">Bỏ tệp</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="rounded border-2 border-light-outline bg-light-surface dark:bg-dark-surface p-gutter-md flex flex-col gap-gutter-sm">
+            <span class="px-gutter-sm py-0.5 rounded-full border-2 border-light-outline bg-light-secondary-container font-mono text-label-sm text-light-primary w-fit">Q006 · 1 điểm</span>
+            <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Đồng hồ chỉ 08:15. Sau 30 phút là mấy giờ?</p>
+            <div class="flex flex-col gap-1">
+              <div class="px-gutter-sm py-1 rounded border-2 border-light-outline-variant font-body text-label-md">A. 08:30</div>
+              <div class="px-gutter-sm py-1 rounded border-2 border-light-outline bg-success-container text-on-success-container font-body text-label-md">✓ B. 08:45</div>
+              <div class="px-gutter-sm py-1 rounded border-2 border-light-outline-variant font-body text-label-md">C. 09:00</div>
+            </div>
+          </div>
+
+          <div class="rounded border-2 border-light-outline bg-light-surface dark:bg-dark-surface p-gutter-md flex flex-col gap-gutter-sm">
+            <span class="px-gutter-sm py-0.5 rounded-full border-2 border-light-outline bg-light-secondary-container font-mono text-label-sm text-light-primary w-fit">Q010 · 1 điểm</span>
+            <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">1 giờ bằng bao nhiêu phút?</p>
+            <div class="flex flex-col gap-1">
+              <div class="px-gutter-sm py-1 rounded border-2 border-light-outline bg-success-container text-on-success-container font-body text-label-md">✓ A. 60 phút</div>
+              <div class="px-gutter-sm py-1 rounded border-2 border-light-outline-variant font-body text-label-md">B. 45 phút</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    function filterTabletBatch(status, btn) {
+      document.querySelectorAll('.t-filter').forEach(b => {
+        b.classList.remove('bg-light-primary', 'text-light-on-primary');
+      });
+      btn.classList.add('bg-light-primary', 'text-light-on-primary');
+      document.querySelectorAll('.t-card').forEach(el => {
+        el.hidden = status !== 'all' && el.dataset.status !== status;
+      });
+    }
+  </script>
+
+
+</body></html>

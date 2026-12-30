@@ -1,0 +1,3 @@
+// Both build configurations support offline guest use without an OAuth client.
+QUIZ_IOS_CLIENT_PREFIX = disabled
+#include? "Google.local.xcconfig"

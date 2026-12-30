@@ -1,0 +1,2 @@
+// Copy to Google.local.xcconfig. Use only the part before .apps.googleusercontent.com.
+QUIZ_IOS_CLIENT_PREFIX = disabled

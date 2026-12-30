@@ -1,0 +1,13 @@
+// Explicitly opt in with -I. Keep every QA build separate from the personal APK.
+beforeProject { project ->
+    if (project.path == ':app') project.plugins.withId('com.android.application') {
+        project.android.buildTypes.debug.applicationIdSuffix = '.validation'
+        project.layout.buildDirectory.set(project.file('../../.cache/qa105-build'))
+        project.androidComponents.finalizeDsl { config ->
+            if (project.hasProperty('validationUpgrade')) {
+                config.defaultConfig.versionCode = config.defaultConfig.versionCode + 1
+                config.defaultConfig.versionName = config.defaultConfig.versionName + '-upgrade-test'
+            }
+        }
+    }
+}

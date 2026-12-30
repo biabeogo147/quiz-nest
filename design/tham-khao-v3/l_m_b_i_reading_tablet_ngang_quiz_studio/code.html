@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Làm bài Reading (Tablet ngang) — Quiz Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0047AF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D5FD6',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4C5D8B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE4FF',
+        'light-on-secondary-container': '#1B1C19',
+        'light-tertiary': '#883400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AF4500',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F3',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE8',
+        'light-surface-container-high': '#EAE8E2',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DFE2F2',
+        'light-on-surface-variant': '#424654',
+        'light-outline': '#1B1C19',
+        'light-outline-variant': '#C3C6D6',
+        'light-inverse-surface': '#30312D',
+        'light-inverse-on-surface': '#F2F1EB',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#002C72',
+        'dark-primary-container': '#1D5FD6',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B4C5FA',
+        'dark-on-secondary': '#1C2F5A',
+        'dark-secondary-container': '#344572',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#AF4500',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#86EFAC',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FCD34D',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-container-lowest': '#0E0F0B',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201C',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343531',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#424654',
+        'dark-on-surface-variant': '#C3C6D6',
+        'dark-outline': '#8D909F',
+        'dark-outline-variant': '#424654',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Baloo 2"', 'sans-serif'],
+        'headline': ['"Baloo 2"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased overflow-hidden">
+  <div class="h-[1024px] flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="h-[1024px]===h-screen">
+
+    <!-- Top Focus Header -->
+    <header class="px-gutter-xl py-gutter-sm border-b-2 border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-lg shrink-0">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Thoát bài đọc" class="inline-flex items-center justify-center w-12 h-12 rounded-full border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container active:translate-y-0.5 shrink-0">
+          <span class="material-symbols-outlined text-[22px]">close</span>
+        </button>
+        <div class="min-w-0">
+          <h1 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface truncate">IELTS Reading – Practice 01 · Quiz Studio</h1>
+          <p class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Nhóm 1 / 4 · Đoạn văn 1</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span class="inline-flex items-center gap-gutter-xs h-12 px-gutter-lg rounded-full border-2 border-light-outline dark:border-dark-outline bg-warning-container dark:bg-dark-warning-container text-on-warning-container dark:text-dark-warning font-mono text-label-lg tabular-nums">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+          <span>44:12</span>
+        </span>
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Đổi giao diện sáng tối" class="inline-flex items-center justify-center w-12 h-12 rounded-full border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[22px]">dark_mode</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-gutter-xs h-12 px-gutter-lg rounded-full border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-title-md hover:bg-warning-container dark:hover:bg-dark-warning-container active:translate-y-0.5">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pause</span>
+          <span>Tạm dừng</span>
+        </button>
+        <button id="submit-trigger-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openSubmitModal()" class="inline-flex items-center justify-center h-12 px-gutter-xl rounded-full border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-title-md hover:bg-light-primary-container active:translate-y-0.5">
+          <span>Nộp bài</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 50/50 Landscape Split Workspace with Independent Scroll -->
+    <main id="reading-split-root" class="flex-1 flex flex-row min-h-0 overflow-hidden">
+
+      <!-- Left: Passage Pane -->
+      <article id="passage-pane" class="w-1/2 flex flex-col bg-light-surface-container-lowest dark:bg-dark-surface-container-low min-w-[320px] min-h-0">
+        <div class="px-gutter-lg py-gutter-sm border-b-2 border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-high flex items-center justify-between gap-gutter-sm shrink-0">
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Reading Passage 1</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" onclick="adjustReadingFont(-1)" aria-label="Thu nhỏ chữ" class="inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container">A-</button>
+            <button type="button" onclick="adjustReadingFont(1)" aria-label="Phóng to chữ" class="inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container">A+</button>
+            <button type="button" onclick="toggleHighlightMode(this)" class="inline-flex items-center gap-gutter-xs h-10 px-gutter-md rounded-full border-2 border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-warning-container dark:hover:bg-dark-warning-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ink_highlighter</span>
+              <span>Đánh dấu</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-gutter-xl">
+          <div class="max-w-[62ch] mx-auto flex flex-col gap-gutter-lg">
+            <p class="reading-p font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
+              <strong class="font-mono text-light-primary dark:text-dark-primary">[A]</strong> <mark class="bg-warning-container dark:bg-dark-warning-container text-on-warning-container dark:text-dark-warning px-1 rounded-sm">Bees play an important role in ecosystems around the world.</mark> As primary pollinators, they help pollinate many species of flowering plants, including crops that supply a significant share of human food.
+            </p>
+            <p class="reading-p font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
+              <strong class="font-mono text-light-primary dark:text-dark-primary">[B]</strong> Without wild and managed bee populations, agricultural yields for fruits, nuts, and vegetables would decline sharply, affecting both biodiversity and global food security. Protecting wildflower habitats and reducing pesticide exposure remain central strategies for conservation.
+            </p>
+            <p class="reading-p font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
+              <strong class="font-mono text-light-primary dark:text-dark-primary">[C]</strong> Recent field studies across Europe and North America suggest that planting diverse native wildflowers along farm borders can restore pollinator abundance within two to three growing seasons, even in intensively farmed regions.
+            </p>
+            <p class="reading-p font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
+              <strong class="font-mono text-light-primary dark:text-dark-primary">[D]</strong> Urban beekeeping and community gardens have also emerged as valuable refuges, offering bees continuous floral resources from early spring through late autumn when rural landscapes may temporarily lack blossoms.
+            </p>
+            <div class="rounded border-2 border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-high overflow-hidden">
+              <div class="px-gutter-md py-gutter-xs border-b-2 border-light-outline dark:border-dark-outline font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Bảng 1 · Mật độ ong thụ phấn (mẫu khảo sát 2025)
+              </div>
+              <table class="w-full text-left font-body text-body-md">
+                <thead class="border-b-2 border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+                  <tr>
+                    <th class="px-gutter-md py-gutter-xs font-label text-label-md">Môi trường</th>
+                    <th class="px-gutter-md py-gutter-xs font-label text-label-md">Tỷ lệ thụ phấn</th>
+                    <th class="px-gutter-md py-gutter-xs font-label text-label-md">Xu hướng</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant tabular-nums">
+                  <tr>
+                    <td class="px-gutter-md py-gutter-xs">Vườn hoa dại</td>
+                    <td class="px-gutter-md py-gutter-xs font-mono">84%</td>
+                    <td class="px-gutter-md py-gutter-xs text-success dark:text-dark-success font-label">+18%</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-xs">Vườn đô thị</td>
+                    <td class="px-gutter-md py-gutter-xs font-mono">76%</td>
+                    <td class="px-gutter-md py-gutter-xs text-success dark:text-dark-success font-label">+12%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Touch-Friendly Adjustable Splitter -->
+      <div id="reading-splitter" role="separator" aria-label="Kéo để thay đổi tỷ lệ vùng đọc và câu hỏi" class="w-5 shrink-0 bg-light-surface-container-high dark:bg-dark-surface-container-high border-x-2 border-light-outline dark:border-dark-outline flex items-center justify-center cursor-col-resize select-none hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container">
+        <span class="w-1.5 h-12 rounded-full bg-light-outline dark:bg-dark-outline"></span>
+      </div>
+
+      <!-- Right: Questions Pane -->
+      <section aria-label="Câu hỏi nhóm" class="flex-1 flex flex-col bg-light-surface dark:bg-dark-surface min-w-[320px] min-h-0">
+        <!-- 5-State Question Status Strip -->
+        <div class="px-gutter-lg py-gutter-sm border-b-2 border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-high flex items-center gap-gutter-xs flex-wrap shrink-0">
+          <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full border-2 border-light-outline dark:border-dark-outline bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-mono text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit_note</span>
+            <span>1 Đang làm</span>
+          </span>
+          <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full border-2 border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-mono text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_box</span>
+            <span>2 Đã chọn</span>
+          </span>
+          <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full border-2 border-light-outline dark:border-dark-outline bg-success-container dark:bg-dark-success-container text-success dark:text-dark-success font-mono text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+            <span>3 Đúng</span>
+          </span>
+          <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full border-2 border-light-outline dark:border-dark-outline bg-light-error-container dark:bg-dark-error-container text-light-error dark:text-dark-error font-mono text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">cancel</span>
+            <span>4 Sai</span>
+          </span>
+          <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full border-2 border-light-outline dark:border-dark-outline bg-warning-container dark:bg-dark-warning-container text-on-warning-container dark:text-dark-warning font-mono text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bookmark</span>
+            <span>Đánh dấu</span>
+          </span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-gutter-xl">
+          <div class="max-w-[62ch] mx-auto w-full flex flex-col gap-gutter-lg">
+
+            <div class="rounded-md border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-gutter-md py-gutter-xs rounded-full border-2 border-light-outline dark:border-dark-outline bg-light-secondary-container dark:bg-dark-secondary-container font-mono text-label-md text-light-primary dark:text-dark-primary">Câu 1 · Đang làm</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full border-2 border-light-outline dark:border-dark-outline bg-warning-container dark:bg-dark-warning-container text-on-warning-container dark:text-dark-warning font-label text-label-sm">Một đáp án</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                What is the main topic of the passage?
+              </h2>
+              <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Câu 1">
+                <button type="button" onclick="selectSingleTablet(this)" class="q3-opt w-full min-h-[52px] text-left flex items-center gap-gutter-md p-gutter-md rounded border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container active:translate-y-0.5">
+                  <span class="w-9 h-9 rounded-full border-2 border-light-outline dark:border-dark-outline bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-mono text-label-lg shrink-0">A</span>
+                  <span class="font-body text-body-lg">The importance of bees</span>
+                </button>
+                <button type="button" onclick="selectSingleTablet(this)" class="q3-opt w-full min-h-[52px] text-left flex items-center gap-gutter-md p-gutter-md rounded border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container active:translate-y-0.5">
+                  <span class="w-9 h-9 rounded-full border-2 border-light-outline dark:border-dark-outline bg-light-surface-container-low text-light-on-surface dark:text-dark-on-surface flex items-center justify-center font-mono text-label-lg shrink-0">B</span>
+                  <span class="font-body text-body-lg">The life of birds</span>
+                </button>
+                <button type="button" onclick="selectSingleTablet(this)" class="q3-opt w-full min-h-[52px] text-left flex items-center gap-gutter-md p-gutter-md rounded border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container active:translate-y-0.5">
+                  <span class="w-9 h-9 rounded-full border-2 border-light-outline dark:border-dark-outline bg-light-surface-container-low text-light-on-surface dark:text-dark-on-surface flex items-center justify-center font-mono text-label-lg shrink-0">C</span>
+                  <span class="font-body text-body-lg">The growth of trees</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-md border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-gutter-md py-gutter-xs rounded-full border-2 border-light-outline dark:border-dark-outline bg-light-secondary-container dark:bg-dark-secondary-container font-mono text-label-md text-light-primary dark:text-dark-primary">Câu 2 · Đã chọn</span>
+                <span class="px-gutter-md py-gutter-xs rounded-full border-2 border-light-outline dark:border-dark-outline bg-warning-container dark:bg-dark-warning-container text-on-warning-container dark:text-dark-warning font-label text-label-sm">Nhiều đáp án</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                Which statements are supported by the passage?
+              </h2>
+              <div class="flex flex-col gap-gutter-sm" role="group" aria-label="Câu 2">
+                <label class="flex items-center gap-gutter-md min-h-[52px] p-gutter-md rounded border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container cursor-pointer">
+                  <input type="checkbox" checked class="w-6 h-6 rounded-sm border-2 border-light-outline text-light-primary focus:ring-light-primary">
+                  <span class="font-body text-body-lg">A. Bees help with pollination.</span>
+                </label>
+                <label class="flex items-center gap-gutter-md min-h-[52px] p-gutter-md rounded border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container cursor-pointer">
+                  <input type="checkbox" checked class="w-6 h-6 rounded-sm border-2 border-light-outline text-light-primary focus:ring-light-primary">
+                  <span class="font-body text-body-lg">B. Bees are important to ecosystems.</span>
+                </label>
+                <label class="flex items-center gap-gutter-md min-h-[52px] p-gutter-md rounded border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container cursor-pointer">
+                  <input type="checkbox" class="w-6 h-6 rounded-sm border-2 border-light-outline text-light-primary focus:ring-light-primary">
+                  <span class="font-body text-body-lg">C. Bees cannot fly.</span>
+                </label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Group Navigation Bar -->
+    <footer class="border-t-2 border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-xl py-gutter-sm shrink-0">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs h-12 px-gutter-lg rounded-full border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-title-md hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container active:translate-y-0.5">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+          <span>Nhóm trước</span>
+        </button>
+
+        <span class="font-mono text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Nhóm 1 / 4 · Đã chọn 2/2</span>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs h-12 px-gutter-xl rounded-full border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-title-md hover:bg-light-primary-container active:translate-y-0.5">
+            <span>Kiểm tra</span>
+          </button>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs h-12 px-gutter-lg rounded-full border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-title-md hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container active:translate-y-0.5">
+            <span>Nhóm tiếp</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function selectSingleTablet(btn) {
+      document.querySelectorAll('.q3-opt').forEach(function(el) {
+        el.className = 'q3-opt w-full min-h-[52px] text-left flex items-center gap-gutter-md p-gutter-md rounded border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container active:translate-y-0.5';
+        el.firstElementChild.className = 'w-9 h-9 rounded-full border-2 border-light-outline dark:border-dark-outline bg-light-surface-container-low text-light-on-surface dark:text-dark-on-surface flex items-center justify-center font-mono text-label-lg shrink-0';
+      });
+      btn.className = 'q3-opt w-full min-h-[52px] text-left flex items-center gap-gutter-md p-gutter-md rounded border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container active:translate-y-0.5';
+      btn.firstElementChild.className = 'w-9 h-9 rounded-full border-2 border-light-outline dark:border-dark-outline bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-mono text-label-lg shrink-0';
+    }
+    var fontScale = 1;
+    function adjustReadingFont(delta) {
+      fontScale = Math.min(1.3, Math.max(0.9, fontScale + delta * 0.1));
+      document.querySelectorAll('.reading-p').forEach(function(p) {
+        p.style.fontSize = (16 * fontScale) + 'px';
+        p.style.lineHeight = (24 * fontScale) + 'px';
+      });
+    }
+    function toggleHighlightMode(btn) {
+      btn.classList.toggle('bg-warning-container');
+      btn.classList.toggle('bg-light-surface-container-lowest');
+    }
+    (function() {
+      var splitter = document.getElementById('reading-splitter');
+      var pane = document.getElementById('passage-pane');
+      var root = document.getElementById('reading-split-root');
+      var dragging = false;
+      splitter.addEventListener('pointerdown', function(e) {
+        dragging = true;
+        splitter.setPointerCapture(e.pointerId);
+      });
+      splitter.addEventListener('pointermove', function(e) {
+        if (!dragging) return;
+        var rect = root.getBoundingClientRect();
+        var pct = Math.min(72, Math.max(28, ((e.clientX - rect.left) / rect.width) * 100));
+        pane.style.width = pct + '%';
+      });
+      splitter.addEventListener('pointerup', function() { dragging = false; });
+    })();
+    function openSubmitModal() {
+      var modal = document.getElementById('submit-modal');
+      document.getElementById('submit-error-box').hidden = true;
+      document.getElementById('submit-cancel-btn').disabled = false;
+      var confirmBtn = document.getElementById('submit-confirm-btn');
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'Xác nhận nộp';
+      modal.hidden = false;
+      document.getElementById('submit-cancel-btn').focus();
+    }
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').hidden = true;
+      var trigger = document.getElementById('submit-trigger-btn');
+      if (trigger) trigger.focus();
+    }
+    function handleConfirmSubmit() {
+      var confirmBtn = document.getElementById('submit-confirm-btn');
+      var cancelBtn = document.getElementById('submit-cancel-btn');
+      if (confirmBtn.disabled) return;
+      confirmBtn.disabled = true;
+      cancelBtn.disabled = true;
+      confirmBtn.textContent = 'Đang nộp...';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        var modal = document.getElementById('submit-modal');
+        if (modal && !modal.hidden && !document.getElementById('submit-confirm-btn').disabled) {
+          closeSubmitModal();
+        }
+      }
+    });
+  </script>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submit-modal" hidden class="fixed inset-0 bg-light-outline/40 z-40 flex items-center justify-center p-gutter-xl" onclick="if(event.target===this &amp;&amp; !document.getElementById(&#39;submit-confirm-btn&#39;).disabled) closeSubmitModal()">
+    <div role="dialog" aria-modal="true" aria-labelledby="submit-modal-title" class="max-w-md w-full rounded-md border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-xl flex flex-col gap-gutter-md">
+      <h2 id="submit-modal-title" class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface">Nộp bài?</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Còn <strong>2 câu bỏ trống</strong>. Sau khi nộp, bạn không thể sửa đáp án.</p>
+      <div id="submit-error-box" hidden class="rounded border-2 border-light-error bg-light-error-container p-gutter-sm text-light-on-error-container font-body text-label-md">
+        Không thể lưu kết quả. Bài làm của bạn vẫn được giữ nguyên trên máy.
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button id="submit-cancel-btn" type="button" onclick="closeSubmitModal()" class="h-12 px-gutter-lg rounded-full border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-title-md disabled:opacity-50">Quay lại</button>
+        <button id="submit-confirm-btn" type="button" onclick="handleConfirmSubmit()" class="h-12 px-gutter-xl rounded-full border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-title-md disabled:opacity-60">Xác nhận nộp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeout Auto-Submit Modal -->
+  <div id="timeout-modal" hidden class="fixed inset-0 bg-light-outline/40 z-40 flex items-center justify-center p-gutter-xl">
+    <div role="dialog" aria-modal="true" aria-labelledby="timeout-modal-title" class="max-w-md w-full rounded-md border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-xl flex flex-col gap-gutter-md">
+      <h2 id="timeout-modal-title" class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface">Hết giờ làm bài</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Thời gian làm bài đã hết. Hệ thống đã tự động nộp bài và khóa chỉnh sửa đáp án.</p>
+      <div class="flex items-center justify-end">
+        <button type="button" onclick="document.getElementById(&#39;timeout-modal&#39;).hidden = true;" class="h-12 px-gutter-xl rounded-full border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-title-md">Xem kết quả</button>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

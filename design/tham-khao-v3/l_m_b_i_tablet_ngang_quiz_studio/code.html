@@ -1,0 +1,539 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Làm bài (Tablet ngang) — Quiz Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0047AF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D5FD6',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4C5D8B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE4FF',
+        'light-on-secondary-container': '#1B1C19',
+        'light-tertiary': '#883400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AF4500',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F3',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE8',
+        'light-surface-container-high': '#EAE8E2',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DFE2F2',
+        'light-on-surface-variant': '#424654',
+        'light-outline': '#1B1C19',
+        'light-outline-variant': '#C3C6D6',
+        'light-inverse-surface': '#30312D',
+        'light-inverse-on-surface': '#F2F1EB',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#002C72',
+        'dark-primary-container': '#1D5FD6',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B4C5FA',
+        'dark-on-secondary': '#1C2F5A',
+        'dark-secondary-container': '#344572',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#AF4500',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#86EFAC',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FCD34D',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-container-lowest': '#0E0F0B',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201C',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343531',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#424654',
+        'dark-on-surface-variant': '#C3C6D6',
+        'dark-outline': '#8D909F',
+        'dark-outline-variant': '#424654',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Baloo 2"', 'sans-serif'],
+        'headline': ['"Baloo 2"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="h-[1024px] overflow-hidden flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="h-[1024px]===h-screen">
+
+    <!-- Focus Mode Top Bar -->
+    <header class="px-gutter-xl py-gutter-md border-b-2 border-light-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-lg shrink-0">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Thoát bài làm" class="inline-flex items-center justify-center w-12 h-12 rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[22px]">close</span>
+        </button>
+        <div class="min-w-0">
+          <h1 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface truncate">Đọc đồng hồ · Quiz Studio</h1>
+          <div class="flex items-center gap-gutter-sm">
+            <p id="session-subtitle" class="font-mono text-label-md text-light-on-surface-variant tabular-nums">Câu 1 / 2 · Luyện tập</p>
+            <div class="inline-flex rounded-full border-2 border-light-outline bg-light-surface-container-low p-0.5" role="group" aria-label="Chế độ xem thử">
+              <button type="button" id="mode-btn-practice" onclick="setSessionMode(&#39;practice&#39;)" class="px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Luyện tập</button>
+              <button type="button" id="mode-btn-exam" onclick="setSessionMode(&#39;exam&#39;)" class="px-2.5 py-0.5 rounded-full text-light-on-surface-variant font-label text-label-sm">Thi thử</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span id="timer-pill" class="inline-flex items-center gap-gutter-xs h-12 px-gutter-md rounded-full border-2 border-light-outline bg-light-surface-container-low font-mono text-label-lg text-light-on-surface tabular-nums">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+          <span id="timer-text">00:01</span>
+        </span>
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Đổi giao diện sáng tối" class="inline-flex items-center justify-center w-12 h-12 rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface">
+          <span class="material-symbols-outlined text-[22px]">dark_mode</span>
+        </button>
+        <button type="button" onclick="document.getElementById(&#39;pause-modal&#39;).hidden = false;" class="inline-flex items-center gap-1 h-12 px-gutter-lg rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pause</span>
+          <span>Tạm dừng</span>
+        </button>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="document.getElementById(&#39;submit-modal&#39;).hidden = false;" class="inline-flex items-center justify-center h-12 px-gutter-xl rounded-full border-2 border-light-outline border-b-4 bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span>Nộp bài</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress Bar + Auto-save Status -->
+    <div class="h-2.5 w-full bg-light-surface-container-high border-b-2 border-light-outline shrink-0">
+      <div id="progress-fill" class="h-full bg-light-primary" style="width: 50%"></div>
+    </div>
+    <div class="px-gutter-xl py-gutter-xs flex items-center justify-between text-light-on-surface-variant font-mono text-label-sm border-b border-light-outline-variant bg-light-surface-container-low shrink-0">
+      <span id="answered-status" class="tabular-nums">Đã trả lời 1/2</span>
+      <span id="save-status">Đã lưu trên máy</span>
+    </div>
+
+    <!-- Two-Column Practice Area -->
+    <main class="flex-1 min-h-0 max-w-[1200px] w-full mx-auto px-gutter-xl py-gutter-lg grid grid-cols-12 gap-gutter-xl">
+
+      <!-- Left: Scrollable Question + Sticky Action Bar (8 cols) -->
+      <div class="col-span-8 flex flex-col min-h-0">
+        <div class="flex-1 overflow-y-auto pr-gutter-xs pb-gutter-md">
+          <article class="rounded-md border-2 border-light-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span id="q-badge" class="px-gutter-md py-gutter-xs rounded-full border-2 border-light-outline bg-light-secondary-container font-mono text-label-md text-light-primary tabular-nums">Câu 1 · 1 điểm · Chưa kiểm tra</span>
+              <span id="q-type-badge" class="px-gutter-md py-gutter-xs rounded-full border-2 border-light-outline bg-warning-container text-on-warning-container font-label text-label-md">Chọn một đáp án</span>
+            </div>
+
+            <h2 id="q-stem" class="font-display text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance max-w-[65ch]">
+              Đồng hồ chỉ 08:15. Sau 30 phút là mấy giờ?
+            </h2>
+
+            <div id="options-list" class="flex flex-col gap-gutter-md" role="radiogroup" aria-label="Các lựa chọn đáp án">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md">
+              <button id="clear-btn" type="button" onclick="clearCurrentSelection()" class="h-10 px-gutter-lg rounded-full border-2 border-light-outline bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">
+                Bỏ chọn
+              </button>
+              <span class="font-mono text-label-sm text-light-on-surface-variant">Tự động lưu</span>
+            </div>
+
+            <div id="explanation-box" hidden class="rounded-md border-2 border-light-outline bg-success-container p-gutter-lg flex items-start gap-gutter-md">
+              <span id="explanation-icon" class="material-symbols-outlined text-[24px] text-on-success-container shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="explanation-title" class="font-title text-title-md text-on-success-container">✓ Đúng · Giải thích</span>
+                <p id="explanation-text" class="font-body text-body-lg text-on-success-container text-pretty">
+                  Cộng 30 phút vào 15 phút được 45 phút, giờ vẫn là 8.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sticky Bottom Action Bar -->
+        <div class="pt-gutter-md border-t-2 border-light-outline bg-light-surface dark:bg-dark-surface flex items-center justify-between gap-gutter-md shrink-0">
+          <button id="bookmark-btn" type="button" onclick="toggleBookmark()" aria-label="Đánh dấu câu hỏi" class="inline-flex items-center gap-gutter-xs h-12 px-gutter-lg rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface hover:bg-warning-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">flag</span>
+            <span id="bookmark-label">Đánh dấu</span>
+          </button>
+
+          <span class="font-mono text-label-sm text-light-on-surface-variant hidden lg:inline">Alt + ← / →</span>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button id="prev-btn" type="button" onclick="goQuestion(-1)" class="inline-flex items-center gap-1 min-h-[48px] px-gutter-lg rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+              <span>Câu trước</span>
+            </button>
+            <button id="check-btn" type="button" onclick="checkCurrentQuestion()" class="inline-flex items-center gap-1 min-h-[48px] px-gutter-lg rounded-full border-2 border-light-outline border-b-4 bg-warning-container text-on-warning-container font-label text-label-lg">
+              <span>Kiểm tra</span>
+            </button>
+            <button id="next-btn" type="button" onclick="goQuestion(1)" class="inline-flex items-center gap-1 min-h-[48px] px-gutter-xl rounded-full border-2 border-light-outline border-b-4 bg-light-primary text-light-on-primary font-label text-label-lg">
+              <span>Câu sau</span>
+              <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Bản đồ câu (4 cols) -->
+      <aside aria-label="Bản đồ câu hỏi" class="col-span-4 rounded-md border-2 border-light-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-xl flex flex-col gap-gutter-lg h-fit">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface">Bản đồ câu</h2>
+          <span id="map-summary" class="font-mono text-label-md text-light-primary tabular-nums">1/2 đã làm</span>
+        </div>
+
+        <div id="map-grid" class="grid grid-cols-5 gap-gutter-sm">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="pt-gutter-md border-t-2 border-light-outline-variant grid grid-cols-2 gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+          <span class="inline-flex items-center gap-1"><span class="w-3.5 h-3.5 rounded-sm border-2 border-light-outline-variant bg-light-surface inline-block"></span> Chưa chọn</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3.5 h-3.5 rounded-sm border-2 border-light-outline bg-light-primary inline-block"></span> Đã chọn</span>
+          <span class="exam-hide inline-flex items-center gap-1 text-success"><span>✓</span> Đúng</span>
+          <span class="exam-hide inline-flex items-center gap-1 text-light-error"><span>✕</span> Chưa đúng</span>
+          <span class="inline-flex items-center gap-1 text-warning"><span>★</span> Đánh dấu</span>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <!-- Pause Modal -->
+  <div id="pause-modal" hidden class="fixed inset-0 bg-light-surface/95 dark:bg-dark-surface/95 z-40 flex items-start justify-center p-gutter-xl pt-gutter-2xl">
+    <div role="dialog" aria-modal="true" aria-labelledby="pause-modal-title" class="max-w-lg w-full rounded-md border-2 border-light-outline dark:border-dark-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-2xl flex flex-col gap-gutter-md text-center">
+      <span class="px-gutter-md py-1 rounded-full border-2 border-light-outline bg-warning-container text-on-warning-container font-label text-label-md inline-flex items-center gap-1.5 mx-auto">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause_circle</span>
+        <span>Đã tạm dừng · 00:12</span>
+      </span>
+      <h2 id="pause-modal-title" class="font-display text-headline-lg text-light-on-surface dark:text-dark-on-surface">Đọc đồng hồ</h2>
+      <p id="pause-summary" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Câu 1/2 · Đã trả lời 1 câu</p>
+      <div class="w-full flex flex-col gap-gutter-sm pt-gutter-xs">
+        <button type="button" onclick="document.getElementById(&#39;pause-modal&#39;).hidden = true;" class="w-full min-h-[52px] px-gutter-xl rounded-full border-2 border-light-outline border-b-4 bg-light-primary text-light-on-primary font-label text-title-md">Học tiếp</button>
+        <a href="#home" class="w-full min-h-[44px] inline-flex items-center justify-center font-label text-title-md text-light-primary underline underline-offset-4">Về trang chủ</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submit-modal" hidden class="fixed inset-0 bg-light-outline/40 z-40 flex items-center justify-center p-gutter-xl">
+    <div role="dialog" aria-modal="true" aria-labelledby="submit-modal-title" class="max-w-md w-full rounded-md border-2 border-light-outline border-b-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-xl flex flex-col gap-gutter-md">
+      <h2 id="submit-modal-title" class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface">Xác nhận nộp bài</h2>
+      <p id="submit-summary" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Bạn đã làm <strong>1/2 câu</strong> (còn <strong>1 câu chưa chọn</strong>). Sau khi nộp, hệ thống mới chấm điểm và hiện giải thích.</p>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="document.getElementById(&#39;submit-modal&#39;).hidden = true;" class="h-12 px-gutter-lg rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">Làm tiếp</button>
+        <button type="button" onclick="document.getElementById(&#39;submit-modal&#39;).hidden = true;" class="h-12 px-gutter-xl rounded-full border-2 border-light-outline border-b-4 bg-light-primary text-light-on-primary font-label text-label-lg">Nộp bài ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var isExamMode = false;
+    var currentIdx = 0;
+    var questions = [
+      {
+        id: 1, multi: false, points: 1,
+        stem: 'Đồng hồ chỉ 08:15. Sau 30 phút là mấy giờ?',
+        options: ['08:30', '08:45', '09:00'],
+        correct: [1],
+        selected: [0],
+        checked: false,
+        bookmarked: true,
+        explanation: 'Cộng 30 phút vào 15 phút được 45 phút, giờ vẫn là 8.'
+      },
+      {
+        id: 2, multi: true, points: 1,
+        stem: 'Những mốc giờ nào nằm trong buổi sáng?',
+        options: ['07:30', '10:15', '15:45', '20:00'],
+        correct: [0, 1],
+        selected: [],
+        checked: false,
+        bookmarked: false,
+        explanation: 'Buổi sáng tính từ 00:00 đến trước 12:00 trưa, gồm 07:30 và 10:15.'
+      }
+    ];
+
+    function setSessionMode(mode) {
+      isExamMode = mode === 'exam';
+      document.getElementById('check-btn').hidden = isExamMode;
+      document.getElementById('mode-btn-practice').className = isExamMode ? 'px-2.5 py-0.5 rounded-full text-light-on-surface-variant font-label text-label-sm' : 'px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm';
+      document.getElementById('mode-btn-exam').className = isExamMode ? 'px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm' : 'px-2.5 py-0.5 rounded-full text-light-on-surface-variant font-label text-label-sm';
+      document.querySelectorAll('.exam-hide').forEach(function(el) { el.hidden = isExamMode; });
+      var timerPill = document.getElementById('timer-pill');
+      var timerText = document.getElementById('timer-text');
+      timerText.textContent = isExamMode ? '01:45' : '00:01';
+      timerPill.className = isExamMode ? 'inline-flex items-center gap-gutter-xs h-12 px-gutter-md rounded-full border-2 border-light-outline bg-warning-container font-mono text-label-lg text-on-warning-container tabular-nums' : 'inline-flex items-center gap-gutter-xs h-12 px-gutter-md rounded-full border-2 border-light-outline bg-light-surface-container-low font-mono text-label-lg text-light-on-surface tabular-nums';
+      renderQuestion();
+    }
+
+    function isQuestionCorrect(q) {
+      if (q.selected.length !== q.correct.length) return false;
+      return q.correct.every(function(c) { return q.selected.indexOf(c) !== -1; });
+    }
+
+    function renderQuestion() {
+      var q = questions[currentIdx];
+      var letters = ['A', 'B', 'C', 'D'];
+      var answeredCount = questions.filter(function(item) { return item.selected.length > 0; }).length;
+      var remainingCount = questions.length - answeredCount;
+      document.getElementById('session-subtitle').textContent = 'Câu ' + (currentIdx + 1) + ' / ' + questions.length + (isExamMode ? ' · Thi thử (ẩn đáp án)' : ' · Luyện tập');
+      document.getElementById('answered-status').textContent = 'Đã trả lời ' + answeredCount + '/' + questions.length;
+      document.getElementById('progress-fill').style.width = Math.round((answeredCount / questions.length) * 100) + '%';
+      document.getElementById('pause-summary').textContent = 'Câu ' + (currentIdx + 1) + '/' + questions.length + ' · Đã trả lời ' + answeredCount + ' câu';
+      document.getElementById('submit-summary').innerHTML = remainingCount > 0
+        ? 'Bạn đã làm <strong>' + answeredCount + '/' + questions.length + ' câu</strong> (còn <strong>' + remainingCount + ' câu chưa chọn</strong>). Sau khi nộp, hệ thống mới chấm điểm và hiện giải thích.'
+        : 'Bạn đã trả lời đủ <strong>' + questions.length + '/' + questions.length + ' câu</strong>. Sẵn sàng nộp bài?';
+
+      var statusText = q.checked && !isExamMode ? (isQuestionCorrect(q) ? 'Đã kiểm tra · Đúng' : 'Đã kiểm tra · Chưa đúng') : (q.selected.length ? 'Đã chọn' : 'Chưa kiểm tra');
+      document.getElementById('q-badge').textContent = 'Câu ' + q.id + ' · ' + q.points + ' điểm · ' + statusText;
+      document.getElementById('q-type-badge').textContent = q.multi ? 'Chọn nhiều đáp án' : 'Chọn một đáp án';
+      document.getElementById('q-stem').textContent = q.stem;
+
+      var clearBtn = document.getElementById('clear-btn');
+      clearBtn.disabled = q.selected.length === 0;
+      clearBtn.className = q.selected.length === 0
+        ? 'h-10 px-gutter-lg rounded-full border-2 border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md opacity-60'
+        : 'h-10 px-gutter-lg rounded-full border-2 border-light-outline bg-light-surface-container-lowest text-light-on-surface font-label text-label-md';
+
+      var prevBtn = document.getElementById('prev-btn');
+      var nextBtn = document.getElementById('next-btn');
+      var checkBtn = document.getElementById('check-btn');
+      prevBtn.disabled = currentIdx === 0;
+      prevBtn.className = currentIdx === 0
+        ? 'inline-flex items-center gap-1 min-h-[48px] px-gutter-lg rounded-full border-2 border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-label text-label-lg opacity-50'
+        : 'inline-flex items-center gap-1 min-h-[48px] px-gutter-lg rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg';
+      nextBtn.disabled = currentIdx === questions.length - 1;
+      nextBtn.className = currentIdx === questions.length - 1
+        ? 'inline-flex items-center gap-1 min-h-[48px] px-gutter-xl rounded-full border-2 border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-label text-label-lg opacity-50'
+        : 'inline-flex items-center gap-1 min-h-[48px] px-gutter-xl rounded-full border-2 border-light-outline border-b-4 bg-light-primary text-light-on-primary font-label text-label-lg';
+      checkBtn.disabled = q.selected.length === 0 || q.checked;
+      checkBtn.className = (q.selected.length === 0 || q.checked)
+        ? 'inline-flex items-center gap-1 min-h-[48px] px-gutter-lg rounded-full border-2 border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-label text-label-lg opacity-60'
+        : 'inline-flex items-center gap-1 min-h-[48px] px-gutter-lg rounded-full border-2 border-light-outline border-b-4 bg-warning-container text-on-warning-container font-label text-label-lg';
+
+      var bm = document.getElementById('bookmark-btn');
+      bm.setAttribute('aria-pressed', q.bookmarked ? 'true' : 'false');
+      bm.className = q.bookmarked
+        ? 'inline-flex items-center gap-gutter-xs h-12 px-gutter-lg rounded-full border-2 border-light-outline border-b-4 bg-warning-container text-on-warning-container font-label text-label-lg'
+        : 'inline-flex items-center gap-gutter-xs h-12 px-gutter-lg rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface hover:bg-warning-container font-label text-label-lg';
+      document.getElementById('bookmark-label').textContent = q.bookmarked ? 'Bỏ đánh dấu' : 'Đánh dấu';
+
+      var list = document.getElementById('options-list');
+      list.setAttribute('role', q.multi ? 'group' : 'radiogroup');
+      list.innerHTML = q.options.map(function(opt, idx) {
+        var isSelected = q.selected.indexOf(idx) !== -1;
+        var isCorrectOpt = q.correct.indexOf(idx) !== -1;
+        var cardCls = 'w-full min-h-[60px] text-left flex items-center justify-between gap-gutter-lg p-gutter-lg rounded-md border-2 border-light-outline border-b-4 active:translate-y-0.5 ';
+        var badgeCls = 'w-11 h-11 ' + (q.multi ? 'rounded-md' : 'rounded-full') + ' border-2 border-light-outline flex items-center justify-center font-mono text-title-md shrink-0 ';
+        var rightLabel = '';
+
+        if (q.checked && !isExamMode) {
+          if (isCorrectOpt) {
+            cardCls += 'bg-success-container text-on-success-container';
+            badgeCls += isSelected ? 'bg-success text-light-on-primary' : 'bg-light-surface-container-lowest text-success';
+            rightLabel = '<span class="font-label text-label-md text-on-success-container shrink-0">Đáp án đúng</span>';
+          } else if (isSelected) {
+            cardCls += 'bg-warning-container text-on-warning-container';
+            badgeCls += 'bg-light-error text-light-on-primary';
+            rightLabel = '<span class="font-label text-label-md text-light-error shrink-0">Sai</span>';
+          } else {
+            cardCls += 'bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container';
+            badgeCls += 'bg-light-surface-container-low text-light-on-surface';
+          }
+        } else if (isSelected) {
+          cardCls += 'bg-light-secondary-container text-light-on-secondary-container';
+          badgeCls += 'bg-light-primary text-light-on-primary';
+          rightLabel = '<span class="font-label text-label-md text-light-primary shrink-0">Đã chọn</span>';
+        } else {
+          cardCls += 'bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container';
+          badgeCls += 'bg-light-surface-container-low text-light-on-surface';
+        }
+
+        return '<button type="button" onclick="toggleOption(' + idx + ')" class="' + cardCls + '">' +
+          '<div class="flex items-center gap-gutter-lg min-w-0">' +
+            '<span class="' + badgeCls + '">' + letters[idx] + '</span>' +
+            '<span class="font-body text-title-lg">' + opt + '</span>' +
+          '</div>' + rightLabel +
+        '</button>';
+      }).join('');
+
+      var expBox = document.getElementById('explanation-box');
+      if (q.checked && !isExamMode) {
+        expBox.hidden = false;
+        var ok = isQuestionCorrect(q);
+        expBox.className = ok
+          ? 'rounded-md border-2 border-light-outline bg-success-container p-gutter-lg flex items-start gap-gutter-md'
+          : 'rounded-md border-2 border-light-outline bg-light-error-container p-gutter-lg flex items-start gap-gutter-md';
+        document.getElementById('explanation-icon').textContent = ok ? 'check_circle' : 'error';
+        document.getElementById('explanation-title').textContent = (ok ? '✓ Đúng' : 'Chưa đúng') + ' · Giải thích';
+        document.getElementById('explanation-text').textContent = q.explanation;
+      } else {
+        expBox.hidden = true;
+      }
+      renderMap();
+    }
+
+    function toggleOption(idx) {
+      var q = questions[currentIdx];
+      q.checked = false;
+      if (q.multi) {
+        var pos = q.selected.indexOf(idx);
+        if (pos === -1) q.selected.push(idx);
+        else q.selected.splice(pos, 1);
+      } else {
+        q.selected = (q.selected[0] === idx) ? [] : [idx];
+      }
+      document.getElementById('save-status').textContent = 'Đã lưu trên máy';
+      renderQuestion();
+    }
+
+    function clearCurrentSelection() {
+      var q = questions[currentIdx];
+      q.selected = [];
+      q.checked = false;
+      renderQuestion();
+    }
+
+    function checkCurrentQuestion() {
+      var q = questions[currentIdx];
+      if (q.selected.length === 0) return;
+      q.checked = true;
+      renderQuestion();
+    }
+
+    function toggleBookmark() {
+      questions[currentIdx].bookmarked = !questions[currentIdx].bookmarked;
+      renderQuestion();
+    }
+
+    function goQuestion(delta) {
+      var next = currentIdx + delta;
+      if (next >= 0 && next < questions.length) {
+        currentIdx = next;
+        renderQuestion();
+      }
+    }
+
+    function renderMap() {
+      var answeredCount = questions.filter(function(item) { return item.selected.length > 0; }).length;
+      document.getElementById('map-summary').textContent = answeredCount + '/' + questions.length + ' đã làm';
+      document.getElementById('map-grid').innerHTML = questions.map(function(item, i) {
+        var cls = 'h-12 rounded border-2 font-mono text-label-lg inline-flex items-center justify-center ';
+        var label = String(item.id);
+        if (item.checked && !isExamMode) {
+          if (isQuestionCorrect(item)) { cls += 'border-light-outline bg-success-container text-on-success-container'; label = '✓' + item.id; }
+          else { cls += 'border-light-outline bg-light-error-container text-light-on-error-container'; label = '✕' + item.id; }
+        } else if (i === currentIdx) {
+          cls += 'border-light-outline bg-light-primary text-light-on-primary';
+        } else if (item.selected.length > 0) {
+          cls += 'border-light-outline bg-light-secondary-container text-light-primary';
+        } else {
+          cls += 'border-light-outline-variant bg-light-surface text-light-on-surface-variant';
+        }
+        if (item.bookmarked) label += '★';
+        return '<button type="button" onclick="currentIdx=' + i + ';renderQuestion();" class="' + cls + '">' + label + '</button>';
+      }).join('');
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.altKey && e.key === 'ArrowLeft') goQuestion(-1);
+      if (e.altKey && e.key === 'ArrowRight') goQuestion(1);
+    });
+
+    renderQuestion();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,5 @@
+allowBuilds:
+  esbuild: true
+overrides:
+  'micromark-extension-math>katex': 0.19.4
+  'workbox-build>glob': 15.0.17

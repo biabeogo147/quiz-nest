@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiến độ (Tablet) — QuizNest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0047AF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D5FD6',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4C5D8B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE4FF',
+        'light-on-secondary-container': '#1B1C19',
+        'light-tertiary': '#883400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AF4500',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F3',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE8',
+        'light-surface-container-high': '#EAE8E2',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DFE2F2',
+        'light-on-surface-variant': '#424654',
+        'light-outline': '#1B1C19',
+        'light-outline-variant': '#C3C6D6',
+        'light-inverse-surface': '#30312D',
+        'light-inverse-on-surface': '#F2F1EB',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#002C72',
+        'dark-primary-container': '#1D5FD6',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B4C5FA',
+        'dark-on-secondary': '#1C2F5A',
+        'dark-secondary-container': '#344572',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#AF4500',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-container-lowest': '#0E0F0B',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201C',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343531',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#424654',
+        'dark-on-surface-variant': '#C3C6D6',
+        'dark-outline': '#8D909F',
+        'dark-outline-variant': '#424654',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Baloo 2"', 'sans-serif'],
+        'headline': ['"Baloo 2"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col landscape:flex-row bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Landscape Tablet Navigation Rail -->
+    <aside class="hidden landscape:flex w-24 shrink-0 border-r-2 border-light-outline bg-light-surface-container-lowest flex-col items-center justify-between py-gutter-xl px-gutter-sm">
+      <div class="flex flex-col items-center gap-gutter-xl w-full">
+        <span class="inline-flex items-center justify-center w-12 h-12 rounded-full border-2 border-light-outline bg-warning-container font-display text-title-lg text-on-warning-container">QN</span>
+        <nav aria-label="Điều hướng ngang" class="flex flex-col gap-gutter-md w-full">
+          <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-md px-gutter-xs rounded border-2 border-transparent text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[26px]">home</span>
+            <span class="font-label text-label-md text-center">Trang chủ</span>
+          </a>
+          <a href="#library" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-md px-gutter-xs rounded border-2 border-transparent text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[26px]">library_books</span>
+            <span class="font-label text-label-md text-center">Thư viện</span>
+          </a>
+          <a href="#review" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-md px-gutter-xs rounded border-2 border-transparent text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[26px]">style</span>
+            <span class="font-label text-label-md text-center">Ôn tập</span>
+          </a>
+          <a href="#progress" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-md px-gutter-xs rounded border-2 border-light-outline bg-light-secondary-container text-light-primary">
+            <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;">bar_chart</span>
+            <span class="font-label text-label-md text-center">Tiến độ</span>
+          </a>
+        </nav>
+      </div>
+      <a href="#settings" aria-label="Cài đặt" class="inline-flex items-center justify-center w-12 h-12 rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container">
+        <span class="material-symbols-outlined text-[24px]">settings</span>
+      </a>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0 pb-28 landscape:pb-0">
+      <header class="px-gutter-xl py-gutter-lg border-b-2 border-light-outline bg-light-surface-container-lowest flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <span class="landscape:hidden inline-flex items-center justify-center w-12 h-12 rounded-full border-2 border-light-outline bg-warning-container font-display text-title-lg text-on-warning-container shrink-0">QN</span>
+          <div>
+            <h1 class="font-display text-headline-lg text-light-on-surface tracking-tight">Tiến độ học tập</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Theo dõi kết quả qua từng tuần</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border-2 border-light-outline bg-success-container text-on-success-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_done</span>
+            <span>Đã đồng bộ</span>
+          </span>
+          <a href="#settings" aria-label="Cài đặt và tài khoản" class="inline-flex items-center justify-center w-12 h-12 rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container active:translate-y-0.5 transition-all duration-state-change">
+            <span class="material-symbols-outlined text-[24px]">settings</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 px-gutter-xl py-section max-w-5xl w-full mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- 1. Tổng quan tiến độ -->
+        <section aria-label="Tổng quan tiến độ">
+          <div class="grid grid-cols-3 border-2 border-light-outline border-b-4 rounded-md bg-light-surface-container-lowest divide-x-2 divide-light-outline overflow-hidden">
+            <div class="p-gutter-xl flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-md text-light-on-surface-variant">Tổng câu đã làm</span>
+              <span class="font-display text-display-lg text-light-on-surface tabular-nums">480</span>
+            </div>
+            <div class="p-gutter-xl flex flex-col gap-gutter-xs bg-light-secondary-container">
+              <span class="font-body text-body-md text-light-on-secondary-container">Độ chính xác</span>
+              <span class="font-display text-display-lg text-light-primary tabular-nums">82%</span>
+            </div>
+            <div class="p-gutter-xl flex flex-col gap-gutter-xs bg-warning-container">
+              <span class="font-body text-body-md text-on-warning-container">Chuỗi ngày học</span>
+              <span class="font-display text-display-lg text-on-warning-container tabular-nums">14 ngày</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Biểu đồ độ chính xác theo thời gian + 3. Lịch hoạt động học tập -->
+        <section class="grid grid-cols-12 gap-gutter-xl items-stretch">
+          <article class="col-span-7 rounded-md border-2 border-light-outline border-b-4 bg-light-surface-container-lowest p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-lg text-light-on-surface">Độ chính xác theo thời gian</h2>
+              <span class="px-gutter-md py-gutter-xs rounded-full border-2 border-light-outline bg-light-secondary-container font-mono text-label-md text-light-primary tabular-nums">+6% tuần này</span>
+            </div>
+
+            <!-- Simple Clean Cartoon SVG Line Chart -->
+            <div class="w-full pt-gutter-sm">
+              <svg viewBox="0 0 520 180" class="w-full h-44 overflow-visible" role="img" aria-label="Biểu đồ độ chính xác 7 ngày từ 72% lên 86%">
+                <line x1="30" y1="30" x2="500" y2="30" stroke="#C3C6D6" stroke-width="1.5" stroke-dasharray="4 4"></line>
+                <line x1="30" y1="85" x2="500" y2="85" stroke="#C3C6D6" stroke-width="1.5" stroke-dasharray="4 4"></line>
+                <line x1="30" y1="140" x2="500" y2="140" stroke="#1B1C19" stroke-width="2"></line>
+                <text x="0" y="34" font-family="Source Code Pro, monospace" font-size="12" fill="#424654">90%</text>
+                <text x="0" y="89" font-family="Source Code Pro, monospace" font-size="12" fill="#424654">75%</text>
+                <text x="0" y="144" font-family="Source Code Pro, monospace" font-size="12" fill="#424654">60%</text>
+
+                <polygon points="50,110 122,95 194,102 266,70 338,62 410,48 482,38 482,140 50,140" fill="#DCE4FF" opacity="0.7"></polygon>
+                <polyline points="50,110 122,95 194,102 266,70 338,62 410,48 482,38" fill="none" stroke="#0047AF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+                <circle cx="50" cy="110" r="6" fill="#FFFFFF" stroke="#1B1C19" stroke-width="2.5"></circle>
+                <circle cx="122" cy="95" r="6" fill="#FFFFFF" stroke="#1B1C19" stroke-width="2.5"></circle>
+                <circle cx="194" cy="102" r="6" fill="#FFFFFF" stroke="#1B1C19" stroke-width="2.5"></circle>
+                <circle cx="266" cy="70" r="6" fill="#FFFFFF" stroke="#1B1C19" stroke-width="2.5"></circle>
+                <circle cx="338" cy="62" r="6" fill="#FFFFFF" stroke="#1B1C19" stroke-width="2.5"></circle>
+                <circle cx="410" cy="48" r="6" fill="#FFFFFF" stroke="#1B1C19" stroke-width="2.5"></circle>
+                <circle cx="482" cy="38" r="7" fill="#0047AF" stroke="#1B1C19" stroke-width="2.5"></circle>
+
+                <text x="42" y="165" font-family="Source Code Pro, monospace" font-size="12" fill="#424654">T2</text>
+                <text x="114" y="165" font-family="Source Code Pro, monospace" font-size="12" fill="#424654">T3</text>
+                <text x="186" y="165" font-family="Source Code Pro, monospace" font-size="12" fill="#424654">T4</text>
+                <text x="258" y="165" font-family="Source Code Pro, monospace" font-size="12" fill="#424654">T5</text>
+                <text x="330" y="165" font-family="Source Code Pro, monospace" font-size="12" fill="#424654">T6</text>
+                <text x="402" y="165" font-family="Source Code Pro, monospace" font-size="12" fill="#424654">T7</text>
+                <text x="474" y="165" font-family="Source Code Pro, monospace" font-size="12" font-weight="700" fill="#0047AF">CN</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Lịch hoạt động học tập (4 tuần) -->
+          <article class="col-span-5 rounded-md border-2 border-light-outline border-b-4 bg-light-surface-container-lowest p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-lg text-light-on-surface">Lịch hoạt động</h2>
+              <span class="font-mono text-label-md text-light-on-surface-variant">28 ngày</span>
+            </div>
+
+            <div class="grid grid-cols-7 gap-gutter-sm">
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-light-surface-container-low"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-light-secondary-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-light-surface-container-low"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-light-primary"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-light-secondary-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-light-secondary-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-light-primary"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-light-secondary-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-light-surface-container-low"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-light-secondary-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-light-primary"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-success-container"></span>
+              <span class="h-8 rounded-sm border-2 border-light-outline bg-light-primary"></span>
+            </div>
+
+            <div class="flex items-center justify-between font-mono text-label-sm text-light-on-surface-variant">
+              <span>Ít</span>
+              <div class="flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-sm border border-light-outline bg-light-surface-container-low"></span>
+                <span class="w-4 h-4 rounded-sm border border-light-outline bg-light-secondary-container"></span>
+                <span class="w-4 h-4 rounded-sm border border-light-outline bg-success-container"></span>
+                <span class="w-4 h-4 rounded-sm border border-light-outline bg-light-primary"></span>
+              </div>
+              <span>Nhiều</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- 4. Tiến độ theo môn học -->
+        <section aria-label="Tiến độ theo môn học" class="rounded-md border-2 border-light-outline border-b-4 bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg">
+          <h2 class="font-title text-title-lg text-light-on-surface">Tiến độ theo môn học</h2>
+          <div class="grid grid-cols-2 gap-x-gutter-xl gap-y-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-light-on-surface">Tiếng Anh</span>
+                <span class="font-mono text-label-lg text-on-success-container tabular-nums">86%</span>
+              </div>
+              <div class="h-3 w-full bg-light-surface-container-high rounded-full border-2 border-light-outline overflow-hidden">
+                <div class="h-full bg-success rounded-full" style="width: 86%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-light-on-surface">Tin học</span>
+                <span class="font-mono text-label-lg text-light-primary tabular-nums">74%</span>
+              </div>
+              <div class="h-3 w-full bg-light-surface-container-high rounded-full border-2 border-light-outline overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full" style="width: 74%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-light-on-surface">Toán học</span>
+                <span class="font-mono text-label-lg text-light-primary tabular-nums">72%</span>
+              </div>
+              <div class="h-3 w-full bg-light-surface-container-high rounded-full border-2 border-light-outline overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full" style="width: 72%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-light-on-surface">Lịch sử</span>
+                <span class="font-mono text-label-lg text-on-warning-container tabular-nums">55%</span>
+              </div>
+              <div class="h-3 w-full bg-light-surface-container-high rounded-full border-2 border-light-outline overflow-hidden">
+                <div class="h-full bg-warning rounded-full" style="width: 55%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Những câu hỏi thường trả lời sai & 6. Lịch sử làm bài -->
+        <section class="grid grid-cols-12 gap-gutter-xl items-stretch">
+          <article class="col-span-6 rounded-md border-2 border-light-outline border-b-4 bg-light-surface-container-lowest p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-lg text-light-on-surface">Câu hay làm sai</h2>
+              <a href="#review" class="font-label text-label-lg text-light-primary hover:underline">Ôn lại</a>
+            </div>
+            <div class="divide-y-2 divide-light-outline">
+              <div class="py-gutter-md flex items-start justify-between gap-gutter-md">
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface">Độ phức tạp thuật toán QuickSort</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Tin học đại cương</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full border-2 border-light-outline bg-light-error-container font-mono text-label-sm text-light-on-error-container tabular-nums shrink-0">Sai 3 lần</span>
+              </div>
+              <div class="py-gutter-md flex items-start justify-between gap-gutter-md">
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface">Wildflower habitat restoration</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">IELTS Reading – Practice 01</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full border-2 border-light-outline bg-light-error-container font-mono text-label-sm text-light-on-error-container tabular-nums shrink-0">Sai 2 lần</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-span-6 rounded-md border-2 border-light-outline border-b-4 bg-light-surface-container-lowest p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <h2 class="font-title text-title-lg text-light-on-surface">Lịch sử làm bài</h2>
+            <div class="divide-y-2 divide-light-outline">
+              <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface">IELTS Reading – Practice 01</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant tabular-nums">Thi thử · 28:15 · Hôm nay</p>
+                </div>
+                <span class="px-gutter-md py-gutter-xs rounded-full border-2 border-light-outline bg-success-container font-mono text-label-md text-on-success-container tabular-nums">34/40</span>
+              </div>
+              <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface">Tiếng Anh – Từ vựng</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant tabular-nums">Luyện tập · 14:20 · Hôm qua</p>
+                </div>
+                <span class="px-gutter-md py-gutter-xs rounded-full border-2 border-light-outline bg-success-container font-mono text-label-md text-on-success-container tabular-nums">51/60</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Portrait Tablet Bottom Navigation Dock -->
+    <nav aria-label="Điều hướng chính" class="landscape:hidden fixed bottom-gutter-lg left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-2xl rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest px-gutter-lg py-gutter-sm grid grid-cols-4 gap-gutter-sm z-20">
+      <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[26px]">home</span>
+        <span class="font-label text-label-md">Trang chủ</span>
+      </a>
+      <a href="#library" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[26px]">library_books</span>
+        <span class="font-label text-label-md">Thư viện</span>
+      </a>
+      <a href="#review" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[26px]">style</span>
+        <span class="font-label text-label-md">Ôn tập</span>
+      </a>
+      <a href="#progress" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-full bg-light-secondary-container border-2 border-light-outline text-light-primary">
+        <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;">bar_chart</span>
+        <span class="font-label text-label-md">Tiến độ</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

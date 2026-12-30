@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kết quả bài làm (Mobile) — QuizNest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0047AF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D5FD6',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4C5D8B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE4FF',
+        'light-on-secondary-container': '#1B1C19',
+        'light-tertiary': '#883400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AF4500',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F3',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE8',
+        'light-surface-container-high': '#EAE8E2',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DFE2F2',
+        'light-on-surface-variant': '#424654',
+        'light-outline': '#1B1C19',
+        'light-outline-variant': '#C3C6D6',
+        'light-inverse-surface': '#30312D',
+        'light-inverse-on-surface': '#F2F1EB',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#002C72',
+        'dark-primary-container': '#1D5FD6',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B4C5FA',
+        'dark-on-secondary': '#1C2F5A',
+        'dark-secondary-container': '#344572',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#AF4500',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-container-lowest': '#0E0F0B',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201C',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343531',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#424654',
+        'dark-on-surface-variant': '#C3C6D6',
+        'dark-outline': '#8D909F',
+        'dark-outline-variant': '#424654',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Baloo 2"', 'sans-serif'],
+        'headline': ['"Baloo 2"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Top Header -->
+    <header class="px-page-margin py-gutter-md border-b-2 border-light-outline bg-light-surface-container-lowest flex items-center justify-between gap-gutter-sm sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Về thư viện" class="inline-flex items-center justify-center w-11 h-11 rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container active:translate-y-0.5 shrink-0">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <div class="min-w-0">
+          <span class="font-body text-label-sm text-light-on-surface-variant block">Kết quả bài làm</span>
+          <h1 class="font-display text-title-lg text-light-on-surface truncate">IELTS Reading – Practice 01</h1>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-1 h-10 px-gutter-sm rounded-full border-2 border-light-outline bg-light-surface-container-low font-mono text-label-md text-light-on-surface tabular-nums shrink-0">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+        <span>28:15</span>
+      </span>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-xl pb-gutter-xl">
+
+      <!-- Result Hero Card -->
+      <section aria-label="Tổng kết bài làm" class="rounded-md border-2 border-light-outline border-b-4 bg-light-secondary-container p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full border-2 border-light-outline bg-light-surface-container-lowest flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg viewBox="0 0 80 80" class="w-14 h-14">
+              <ellipse cx="40" cy="61" rx="26" ry="9" fill="#DCFCE7" stroke="#1B1C19" stroke-width="2.5"></ellipse>
+              <circle cx="40" cy="39" r="19" fill="#FFFFFF" stroke="#1B1C19" stroke-width="2.5"></circle>
+              <path d="M30 36 Q33 32 36 36" fill="none" stroke="#1B1C19" stroke-width="2.5" stroke-linecap="round"></path>
+              <path d="M44 36 Q47 32 50 36" fill="none" stroke="#1B1C19" stroke-width="2.5" stroke-linecap="round"></path>
+              <polygon points="40,40 36,45 44,45" fill="#B45309" stroke="#1B1C19" stroke-width="1.8" stroke-linejoin="round"></polygon>
+              <path d="M21 37 C14 29, 17 22, 24 27" fill="#FEF3C7" stroke="#1B1C19" stroke-width="2.2" stroke-linecap="round"></path>
+              <path d="M59 37 C66 29, 63 22, 56 27" fill="#FEF3C7" stroke="#1B1C19" stroke-width="2.2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="font-display text-display-lg-mobile text-light-primary tabular-nums leading-tight">34 / 40 (85%)</p>
+            <p class="font-body text-body-md text-light-on-secondary-container mt-0.5 text-pretty">Làm tốt lắm! Ôn lại 4 câu sai để nắm chắc nhé.</p>
+          </div>
+        </div>
+
+        <!-- Đúng / Sai / Chưa làm -->
+        <div class="grid grid-cols-3 border-2 border-light-outline rounded-md bg-light-surface-container-lowest divide-x-2 divide-light-outline overflow-hidden">
+          <div class="p-gutter-sm flex flex-col items-center bg-success-container">
+            <span class="font-label text-label-sm text-on-success-container">Đúng</span>
+            <span class="font-display text-headline-md text-on-success-container tabular-nums">34</span>
+          </div>
+          <div class="p-gutter-sm flex flex-col items-center bg-light-error-container">
+            <span class="font-label text-label-sm text-light-on-error-container">Sai</span>
+            <span class="font-display text-headline-md text-light-error tabular-nums">4</span>
+          </div>
+          <div class="p-gutter-sm flex flex-col items-center">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Bỏ qua</span>
+            <span class="font-display text-headline-md text-light-on-surface tabular-nums">2</span>
+          </div>
+        </div>
+
+        <!-- Actions (Primary full-width + 2 secondary) -->
+        <div class="flex flex-col gap-gutter-sm">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-lg rounded-full border-2 border-light-outline border-b-4 bg-light-primary text-light-on-primary font-label text-title-md hover:bg-light-primary-container active:translate-y-0.5">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">replay</span>
+            <span>Ôn lại 4 câu sai</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1 py-gutter-sm px-gutter-md rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-secondary-container active:translate-y-0.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+              <span>Xem lại</span>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1 py-gutter-sm px-gutter-md rounded-full border-2 border-light-outline border-b-4 bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-secondary-container active:translate-y-0.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">library_books</span>
+              <span>Thư viện</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Answer Review List -->
+      <section aria-label="Chi tiết câu trả lời" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-display text-headline-md text-light-on-surface">Chi tiết</h2>
+          <div class="flex gap-gutter-xs">
+            <button type="button" class="px-gutter-md py-1 rounded-full border-2 border-light-outline bg-light-primary text-light-on-primary font-label text-label-md">Tất cả</button>
+            <button type="button" class="px-gutter-md py-1 rounded-full border-2 border-light-outline bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Câu sai (4)</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <article class="rounded-md border-2 border-light-outline border-b-4 bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-label-lg text-light-primary">Câu 7</span>
+              <span class="px-gutter-sm py-0.5 rounded-full border-2 border-light-outline bg-light-error-container text-light-on-error-container font-label text-label-sm">Chưa đúng</span>
+            </div>
+            <p class="font-title text-title-md text-light-on-surface text-balance">Which factor primarily threatens wild bee habitats?</p>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="rounded border-2 border-light-outline bg-light-error-container p-gutter-sm font-body text-body-md text-light-on-error-container">
+                Bạn chọn: A. Cold winter temperatures
+              </div>
+              <div class="rounded border-2 border-light-outline bg-success-container p-gutter-sm font-body text-body-md text-on-success-container">
+                Đúng: C. Pesticide exposure &amp; habitat loss
+              </div>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Giải thích: Đoạn B nêu rõ việc bảo vệ môi trường sống và giảm thuốc trừ sâu là yếu tố cốt lõi.
+            </p>
+          </article>
+
+          <article class="rounded-md border-2 border-light-outline border-b-4 bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-label-lg text-light-primary">Câu 12</span>
+              <span class="px-gutter-sm py-0.5 rounded-full border-2 border-light-outline bg-light-error-container text-light-on-error-container font-label text-label-sm">Chưa đúng</span>
+            </div>
+            <p class="font-title text-title-md text-light-on-surface text-balance">How long does it take to restore pollinator abundance with native wildflowers?</p>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="rounded border-2 border-light-outline bg-light-error-container p-gutter-sm font-body text-body-md text-light-on-error-container">
+                Bạn chọn: B. Five to ten years
+              </div>
+              <div class="rounded border-2 border-light-outline bg-success-container p-gutter-sm font-body text-body-md text-on-success-container">
+                Đúng: A. Two to three growing seasons
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-md border-2 border-light-outline border-b-4 bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-label-lg text-light-primary">Câu 3</span>
+              <span class="px-gutter-sm py-0.5 rounded-full border-2 border-light-outline bg-success-container text-on-success-container font-label text-label-sm">Chính xác</span>
+            </div>
+            <p class="font-title text-title-md text-light-on-surface text-balance">What is the main topic of the passage?</p>
+            <div class="rounded border-2 border-light-outline bg-success-container p-gutter-sm font-body text-body-md text-on-success-container">
+              Bạn chọn: A. The importance of bees
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

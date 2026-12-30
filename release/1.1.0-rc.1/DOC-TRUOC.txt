@@ -1,0 +1,12 @@
+QUIZ STUDIO 1.1.0-rc.1 — Bản dùng thử Windows x64 và Android
+
+Chọn một trong hai gói. Có thể học ngoại tuyến ngay ở chế độ khách.
+Windows — Giải nén QuizStudio-Windows-x64.zip vào một thư mục cố định. Mở QuizStudio/Start-QuizStudio.bat lần đầu. Sau đó dùng lối tắt Quiz Studio trên Desktop. Giữ cửa sổ máy chủ khi học. Để dừng, tạm dừng bài, đóng tab rồi nhấn Enter trong cửa sổ máy chủ.
+Android — Mở tệp APK bằng ứng dụng Tệp. Nếu cần, cho phép nguồn này cài ứng dụng rồi tắt lại quyền sau khi cài. Chỉ cài gói nhận từ người gửi tin cậy.
+
+Thư viện → Nhập đề. Chọn tệp .md cùng ảnh, xem trước rồi thêm từng đề. Không có đề hoặc dữ liệu cá nhân đi kèm.
+Google Drive là tùy chọn. Mỗi người dùng tài khoản của mình. Nếu ứng dụng Google ở chế độ thử nghiệm, liên hệ người gửi để được thêm vào danh sách thử. Windows cần cấu hình OAuth riêng theo HUONG-DAN.txt trong ZIP. Không gửi mật khẩu, token hoặc client secret.
+Không xóa toàn bộ đề và ảnh trên Drive trừ khi muốn đặt lại dữ liệu đồng bộ trên mọi máy.
+
+Khi nâng cấp, xuất bản sao lưu từng hồ sơ trước. Windows dùng cùng trình duyệt, hồ sơ và http://127.0.0.1:4173, dừng máy chủ cũ trước khi mở bản mới. Android cài đè cùng chữ ký. Nếu khác chữ ký, dừng và giữ bản cũ. Không gỡ ứng dụng hoặc xóa dữ liệu trình duyệt để cập nhật.
+Bản thử nghiệm còn một số vùng giao diện cũ. Chưa kiểm tra Drive thật và điện thoại vật lý trên bản này.
